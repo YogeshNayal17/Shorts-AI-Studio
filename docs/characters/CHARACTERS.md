@@ -22,6 +22,7 @@ Every character in a video is a CC0 glTF model from `library/characters/`. Pick 
 | `indian-politics-cast` | 2 | CC0-1.0 | custom | me |  |
 | `indian-politics-props` | 3 | CC0-1.0 | custom | me |  |
 | `stickman` | 7 | CC0-1.0 | stickman | Shorts Studio | Generated in Blender (tools/blender/make_stickman.py) |
+| `folk-puppet` | 7 | CC0-1.0 | folk-puppet | Shorts Studio | Generated in Blender (tools/blender/make_folk_puppet.py) |
 
 ## Blocky Characters (`kenney-blocky`)
 
@@ -122,5 +123,11 @@ Clips (first model): none (static)
 ## Stickman Characters (`stickman`)
 
 `Stickman`, `Stickman_Female`, `Stickman_Hero`, `Stickman_King`, `Stickman_Knight`, `Stickman_Suit`, `Stickman_Wizard`
+
+Clips (first model): Idle, Walk, Run, Jump, Wave, Point, Death, Hit, Sit, No
+
+## Folk Puppet Characters (`folk-puppet`)
+
+`FolkPuppet`, `FolkPuppet_Female`, `FolkPuppet_King`, `FolkPuppet_Sage`, `FolkPuppet_Scholar`, `FolkPuppet_Soldier`, `FolkPuppet_Warrior`
 
 Clips (first model): Idle, Walk, Run, Jump, Wave, Point, Death, Hit, Sit, No

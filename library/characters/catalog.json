@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "models": [
     {
       "id": "kenney-blocky/character-a",
@@ -5911,6 +5911,212 @@
       ],
       "externalTextures": [],
       "bytes": 635372
+    },
+    {
+      "id": "folk-puppet/FolkPuppet",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 6864,
+      "size": 2.05,
+      "tags": [
+        "folk-puppet",
+        "casual",
+        "everyman",
+        "villager",
+        "male"
+      ],
+      "externalTextures": [],
+      "bytes": 792008
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_Female",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_Female.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 7556,
+      "size": 2.05,
+      "tags": [
+        "folk-puppet",
+        "female",
+        "casual",
+        "hero",
+        "saree"
+      ],
+      "externalTextures": [],
+      "bytes": 862096
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_King",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_King.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 7292,
+      "size": 2.13,
+      "tags": [
+        "folk-puppet",
+        "king",
+        "crown",
+        "formal",
+        "royal"
+      ],
+      "externalTextures": [],
+      "bytes": 825632
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_Sage",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_Sage.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 7256,
+      "size": 2.11,
+      "tags": [
+        "folk-puppet",
+        "sage",
+        "wizard",
+        "mage",
+        "robe",
+        "elder"
+      ],
+      "externalTextures": [],
+      "bytes": 831572
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_Scholar",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_Scholar.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 6972,
+      "size": 2.05,
+      "tags": [
+        "folk-puppet",
+        "scholar",
+        "suit",
+        "politician",
+        "formal",
+        "minister"
+      ],
+      "externalTextures": [],
+      "bytes": 801252
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_Soldier",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_Soldier.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 7372,
+      "size": 2.14,
+      "tags": [
+        "folk-puppet",
+        "soldier",
+        "knight",
+        "warrior",
+        "armor",
+        "guard"
+      ],
+      "externalTextures": [],
+      "bytes": 842772
+    },
+    {
+      "id": "folk-puppet/FolkPuppet_Warrior",
+      "pack": "folk-puppet",
+      "file": "folk-puppet/FolkPuppet_Warrior.glb",
+      "kind": "skinned",
+      "clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Jump",
+        "Wave",
+        "Point",
+        "Death",
+        "Hit",
+        "Sit",
+        "No"
+      ],
+      "tris": 7432,
+      "size": 2.09,
+      "tags": [
+        "folk-puppet",
+        "hero",
+        "warrior",
+        "archer",
+        "turban"
+      ],
+      "externalTextures": [],
+      "bytes": 847348
     }
   ]
 }

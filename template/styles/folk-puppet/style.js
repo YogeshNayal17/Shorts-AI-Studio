@@ -319,7 +319,7 @@
   }
 
   STYLES.register("folk-puppet", {
-    glb: { packs: [] },
+    glb: { packs: ["folk-puppet"] },
     look: { sky: "#c8964e", ground: "#b5823c", wall: "#d4a45c", floor: "#9e6f30", void: "#24160b", tube: "#a84a28" },
     bands: [128, 255],
     mat(c, extra) {

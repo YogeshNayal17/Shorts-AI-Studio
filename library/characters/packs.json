@@ -866,5 +866,84 @@
         ]
       ]
     ]
+  },
+  "folk-puppet": {
+    "name": "Folk Puppet Characters",
+    "author": "Shorts Studio",
+    "licence": "CC0-1.0",
+    "source": "Generated in Blender (tools/blender/make_folk_puppet.py)",
+    "look": "folk-puppet",
+    "height": 3.05,
+    "fetch": {
+      "type": "local"
+    },
+    "modelTags": [
+      [
+        "^FolkPuppet$",
+        [
+          "casual",
+          "everyman",
+          "villager",
+          "male"
+        ]
+      ],
+      [
+        "Warrior",
+        [
+          "hero",
+          "warrior",
+          "archer",
+          "turban"
+        ]
+      ],
+      [
+        "Female",
+        [
+          "female",
+          "casual",
+          "hero",
+          "saree"
+        ]
+      ],
+      [
+        "King",
+        [
+          "king",
+          "crown",
+          "formal",
+          "royal"
+        ]
+      ],
+      [
+        "Sage",
+        [
+          "sage",
+          "wizard",
+          "mage",
+          "robe",
+          "elder"
+        ]
+      ],
+      [
+        "Scholar",
+        [
+          "scholar",
+          "suit",
+          "politician",
+          "formal",
+          "minister"
+        ]
+      ],
+      [
+        "Soldier",
+        [
+          "soldier",
+          "knight",
+          "warrior",
+          "armor",
+          "guard"
+        ]
+      ]
+    ]
   }
 }
