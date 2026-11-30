@@ -1,0 +1,10 @@
+@font-face { font-family: 'Caveat Brush'; src: url('assets/fonts/caveat-brush-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      :root { --font-display: "Caveat Brush", "Bangers", cursive; }
+      html, body { background: #f4eddc; }
+      .txt { color: #3a2f4a; background: rgba(255,244,214,0.88); border: 0; border-radius: 14px 40px 12px 36px; transform: rotate(-1.5deg); padding: 14px 44px; letter-spacing: 0.01em; -webkit-text-stroke: 0;
+        box-shadow: 0 0 0 5px rgba(120,95,150,0.55), 0 0 28px 6px rgba(255,214,140,0.65); font-size: 96px !important; }
+      .txt.gold { background: rgba(255,217,120,0.9); }
+      .txt.red { background: rgba(240,130,110,0.9); color: #fff8ee; }
+      .grp span { color: #3a2f4a; -webkit-text-stroke: 0; paint-order: normal; font-size: 84px; text-shadow: 0 0 14px #fff6e0, 0 0 4px #fff6e0, 2px 3px 0 rgba(255,246,224,0.9); }
+      #bar { background: rgba(255,244,214,0.7); border: 4px solid rgba(120,95,150,0.6); border-radius: 14px; }
+      #barfill { background: #c2410c; opacity: 0.8; }

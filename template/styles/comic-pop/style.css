@@ -1,0 +1,7 @@
+html, body { background: #ffe066; }
+      .txt { background: #ffdf3a; border: 9px solid #111; border-radius: 6px; box-shadow: 12px 12px 0 #111; transform: rotate(-2deg); background-image: radial-gradient(#e8b800 22%, transparent 24%); background-size: 16px 16px; }
+      .txt.gold { background-color: #ffdf3a; }
+      .txt.red { background-color: #ff3b30; background-image: radial-gradient(#c4170d 22%, transparent 24%); }
+      .grp span { color: #fff; -webkit-text-stroke: 16px #111; text-shadow: 6px 8px 0 #111; }
+      #bar { border-radius: 4px; }
+      #barfill { background: #ff3b30; }

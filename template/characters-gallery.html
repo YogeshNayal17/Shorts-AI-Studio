@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+<!--HEAD-->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e9edf5; font-family: "Segoe UI", Arial, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #title { position: absolute; left: 24px; top: 14px; font-size: 40px; font-weight: 800; color: #14213d; }
+      #sub { position: absolute; left: 24px; top: 64px; font-size: 22px; color: #3a4a6b; }
+      .lbl { position: absolute; width: 300px; text-align: center; font-size: 19px; font-weight: 700; color: #14213d; line-height: 1.15; }
+      .lbl small { display: block; font-size: 15px; font-weight: 500; color: #4b5b7c; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="1920" data-height="1080">
+      <div class="clip" id="glwrap" data-start="0" data-duration="{{DURATION}}" data-track-index="0"><canvas id="gl" width="1920" height="1080" data-layout-allow-overflow></canvas></div>
+      <div class="clip" id="hdr" data-start="0" data-duration="{{DURATION}}" data-track-index="1"><div id="title"></div><div id="sub"></div></div>
+      <div class="clip" id="labels" data-start="0" data-duration="{{DURATION}}" data-track-index="2"></div>
+    </div>
+    <script>
+/*KIT*/
+    </script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: {{DURATION}} }, 0);
+      window.__timelines["main"] = tl;
+
+      window.GALLERY_DEBUG = true;
+      const PAGES = {{PAGES}}; // [{ title, sub, models: [{ id, label, note }] }]
+      const COLS = 6, TW = 300, TH = 300, X0 = 60, Y0 = 130;
+      const W = 1920, H = 1080;
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xb4c4d8, 1.2));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(3, 6, 6); scene.add(sun);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40), new THREE.MeshBasicMaterial({ color: 0xc9d3e3 }));
+      floor.rotation.x = -Math.PI / 2; scene.add(floor);
+      const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+      // one rig per model, built once (models are parsed before the first seek: HyperFrames waits for window.__hf.buildReady)
+      const rigs = PAGES.map((pg) => pg.models.map((m) => { const h = window.GLBCHAR.build({ model: m.id }); h.root.visible = false; scene.add(h.root); return { h, size: null, center: null }; }));
+      const box = document.getElementById("labels");
+      const lbls = Array.from({ length: COLS * 3 }, () => { const d = document.createElement("div"); d.className = "lbl"; box.appendChild(d); return d; });
+
+      function draw(t) {
+        const pi = Math.max(0, Math.min(PAGES.length - 1, Math.floor(t))), pg = PAGES[pi];
+        document.getElementById("title").textContent = pg.title;
+        document.getElementById("sub").textContent = pg.sub;
+        rigs.forEach((r, p) => r.forEach((o) => (o.h.root.visible = false)));
+        renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.setClearColor(0xe9edf5, 1); renderer.clear();
+        renderer.setScissorTest(true);
+        lbls.forEach((l) => (l.style.display = "none"));
+        pg.models.forEach((m, i) => {
+          const o = rigs[pi][i], col = i % COLS, row = Math.floor(i / COLS);
+          const x = X0 + col * (TW + 0), y = Y0 + row * (TH + 70);
+          o.h.root.visible = true;
+          if (!o.size && o.h.ready) { const b = TOON.visibleBox(o.h.root); if (!b.isEmpty()) { o.size = new THREE.Vector3(); o.center = new THREE.Vector3(); b.getSize(o.size); b.getCenter(o.center); } } // models load after the first draw: measure only once the box is real
+          if (!o.size) { o.h.root.visible = false; return; }
+          o.h.root.rotation.y = 0.35;
+          renderer.setViewport(x, H - y - TH, TW, TH); renderer.setScissor(x, H - y - TH, TW, TH);
+          renderer.setClearColor(0xf7f9fd, 1); renderer.clear();
+          cam.aspect = TW / TH;
+          const d = Math.max(o.size.y * 0.62 / Math.tan((14 * Math.PI) / 180), 3);
+          cam.position.set(o.center.x + Math.sin(0.0) * d, o.center.y + o.size.y * 0.04, o.center.z + d);
+          cam.lookAt(o.center.x, o.center.y, o.center.z);
+          cam.updateProjectionMatrix();
+          floor.position.set(o.center.x, 0.0, o.center.z); floor.scale.setScalar(Math.max(0.8, o.size.y / 3));
+          floor.visible = true;
+          renderer.render(scene, cam);
+          o.h.root.visible = false;
+          const l = lbls[i]; l.style.display = "block"; l.style.left = x + "px"; l.style.top = y + TH + 4 + "px";
+          l.innerHTML = m.label + "<small>" + m.note + "</small>" + "";
+        });
+      }
+      draw(0);
+      window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+    </script>
+  </body>
+</html>

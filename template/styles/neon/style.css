@@ -1,0 +1,10 @@
+@font-face { font-family: 'Orbitron'; src: url('assets/fonts/orbitron-800.woff2') format('woff2'); font-weight: 800; font-style: normal; }
+      :root { --font-display: "Orbitron", "Bangers", sans-serif; }
+      html, body { background: #12062b; }
+      .txt { font-weight: 800; color: #fff; background: rgba(15,4,40,0.72); border: 5px solid #35f2ff; border-radius: 10px; transform: none; padding: 16px 36px; letter-spacing: 0.08em; -webkit-text-stroke: 0;
+        box-shadow: 0 0 18px #35f2ff, inset 0 0 18px rgba(53,242,255,0.55), 0 0 60px rgba(255,61,240,0.5); text-shadow: 0 0 10px #35f2ff, 0 0 26px #35f2ff; }
+      .txt.gold { background: rgba(15,4,40,0.72); border-color: #ffe14d; color: #fff8c2; box-shadow: 0 0 18px #ffe14d, inset 0 0 18px rgba(255,225,77,0.5), 0 0 60px rgba(255,61,240,0.4); text-shadow: 0 0 10px #ffe14d, 0 0 26px #ffb703; }
+      .txt.red { background: rgba(15,4,40,0.72); border-color: #ff3df0; color: #ffe0fb; box-shadow: 0 0 18px #ff3df0, inset 0 0 18px rgba(255,61,240,0.5); text-shadow: 0 0 10px #ff3df0, 0 0 26px #ff3df0; }
+      .grp span { font-weight: 800; font-size: 62px; letter-spacing: 0.05em; color: #fff; -webkit-text-stroke: 0; paint-order: normal; text-shadow: 0 0 8px #35f2ff, 0 0 22px #35f2ff, 0 0 40px #ff3df0; }
+      #bar { background: rgba(15,4,40,0.8); border: 3px solid #35f2ff; border-radius: 4px; box-shadow: 0 0 14px #35f2ff; }
+      #barfill { background: #ff3df0; box-shadow: 0 0 16px #ff3df0; }

@@ -1,0 +1,31 @@
+# Local secrets (never commit)
+/.env.local
+/niche/*/.env.local
+/.active-niche
+
+# Heavy / regenerable
+/.venv-tts/
+/models/
+/node_modules/
+
+# Generated skill mirrors for agents (run: node tools/setup-agent.mjs)
+/.agents/
+/.agent/
+/.claude/skills/
+
+# Per-niche episode outputs, generated assets, and research
+/niche/*/episodes/
+/niche/*/library/
+/niche/*/research/
+
+# Downloaded character packs and audio assets (keep catalogs & SOURCES.md)
+/library/characters/*/
+/library/sfx/*.wav
+/library/sfx/*.mp3
+
+# Regenerable preview images and scratch
+/docs/themes/*.png
+/docs/themes/_work/
+/docs/characters/*.png
+/docs/characters/_work/
+/library/characters/_cache/

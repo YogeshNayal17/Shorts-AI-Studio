@@ -1,0 +1,19 @@
+{
+  "preset": "ramayan",
+  "name": "Ramayan Shorts (reference only)",
+  "niche": "Entire Ramayan in sequential Hindi Shorts",
+  "note": "The real project lives in ../ramayan-studio and is deliberately self-contained (its AGENTS.md forbids reading this folder). This file only documents how the same pipeline would be configured; it is not used by ramayan-studio. Open ramayan-studio as its own workspace to work on it.",
+  "language": "hi",
+  "audience": "Hindi-speaking viewers following the epic in order",
+  "persona": "Deep, bass-heavy mythological storyteller (Hindi). Use the word tathastu for boons, never evamastu.",
+  "narrator": { "provider": "elevenlabs", "voice": "(set ELEVENLABS_VOICE_ID)", "speed": 0.95, "style": "deep storyteller" },
+  "visual": { "theme": "paper-cutout", "mode": "2d", "notes": "Paper-cutout animation; never the comic look." },
+  "pacing": { "targetSeconds": [50, 55], "targetWords": [110, 130], "cutEverySeconds": [3, 5], "reHookEverySeconds": [8, 10], "firstShotSeconds": 2.5 },
+  "hook": { "archetypes": ["curiosity gap", "stake"], "rule": "Series order from research/ramayan-1000-episodes.txt" },
+  "topicPillars": ["sequential episodes"],
+  "seedQueries": [],
+  "sourceHierarchy": "scripture",
+  "sensitivities": ["living worship traditions"],
+  "bannedClaims": ["folk retellings presented as Valmiki"],
+  "publish": { "hashtags": ["#shorts", "#ramayan"], "pinnedCommentStyle": "ask for the next episode", "aiDisclosure": true }
+}

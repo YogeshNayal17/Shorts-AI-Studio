@@ -1,0 +1,105 @@
+{
+  "name": "Indian Politics",
+  "niche": "Non-partisan 3D Hinglish explainers on how Indian politics works—parliamentary rules, constitutional twists, electoral math, policy, and untold political turning points",
+  "language": "hinglish",
+  "audience": "Indian & diaspora youth (18-35) who follow news; clear Hinglish narration using everyday Hindi/Urdu phrasing with standard English political and constitutional terms",
+  "persona": "A sharp, neutral, non-partisan explainer—calm, authoritative, never preachy, never partisan, never taking sides.",
+  "narrator": {
+    "provider": "gemini",
+    "voice": "Algenib",
+    "speed": 1,
+    "style": "crisp, measured, authoritative on setups; slightly slower with a clean pause before constitutional twists or number shocks; conversational Hinglish",
+    "secPerWord": 0.56
+  },
+  "visual": {
+    "theme": "toon3d",
+    "mode": "3d",
+    "look": {
+      "sky": "#1b2a4a",
+      "ground": "#d6b88d",
+      "hero": "#f4f1ea",
+      "cloth2": "#3a506b",
+      "accent": "#e07a2e",
+      "hair": "#1f1a17"
+    },
+    "notes": "Rounded toon 3D civic-editorial style: deep navy backdrop, warm sandstone ground, parchment hero tones, slate blue and saffron-gold accents. Recurring 3D props: Sansad/Parliament chamber, ballot box, EVM, Constitution book, gavel, stylized India map, podium, and chess pieces/chairs (kursi). New visual beat every 2.5-4 s."
+  },
+  "pacing": {
+    "targetSeconds": [
+      55,
+      90
+    ],
+    "targetWords": [
+      118,
+      175
+    ],
+    "cutEverySeconds": [
+      2.5,
+      4
+    ],
+    "reHookEverySeconds": [
+      8,
+      10
+    ],
+    "firstShotSeconds": 2.5,
+    "maxSeconds": 180
+  },
+  "hook": {
+    "archetypes": [
+      "curiosity gap",
+      "stake",
+      "contrarian (common belief vs truth)",
+      "in-media-res",
+      "withheld reveal"
+    ],
+    "rule": "Lead with a familiar civic anchor (PM, CM, Lok Sabha, Supreme Court, Voter, ₹100 tax) or a counter-intuitive rule, never an obscure article number alone."
+  },
+  "topicPillars": [
+    "Constitutional & Parliamentary Mechanics",
+    "Untold Political Turning Points",
+    "Electoral Math & Alliances",
+    "Policy & Budget Breakdowns"
+  ],
+  "seedQueries": [
+    "indian politics explained shorts",
+    "indian parliament constitution 3d animation shorts",
+    "how indian election works shorts",
+    "untold indian political history shorts"
+  ],
+  "sourceHierarchy": "history",
+  "sensitivities": [
+    "active election campaigns and partisan endorsements",
+    "communal, caste, or religious polarization",
+    "unverified corruption allegations or sub-judice matters",
+    "defamation of living politicians or institutions"
+  ],
+  "bannedClaims": [
+    "taking a partisan side or endorsing/attacking any political party",
+    "presenting unverified rumours or WhatsApp forwards as fact",
+    "invented constitutional article numbers, vote counts, or quotes",
+    "claiming legal or electoral outcomes that contradict official records"
+  ],
+  "publish": {
+    "hashtags": [
+      "#shorts",
+      "#IndianPolitics",
+      "#PolityExplained",
+      "#CivicSense",
+      "#HinglishExplainer"
+    ],
+    "pinnedCommentStyle": "cite the primary official source (Article, ECI, or PRS reference) and ask a neutral, one-line debate question to invite replies",
+    "aiDisclosure": true
+  },
+  "id": "indian-politics",
+  "basedOn": "blank",
+  "skills": {
+    "topic": "indian-politics-topic-selection",
+    "research": "indian-politics-research",
+    "style": "indian-politics-style"
+  },
+  "setup": {
+    "status": "ready",
+    "createdAt": "2026-11-28",
+    "readyAt": "2026-11-28"
+  }
+}

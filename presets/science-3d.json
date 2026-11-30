@@ -1,0 +1,81 @@
+{
+  "preset": "science-3d",
+  "name": "What If Lab",
+  "niche": "Body, science and history 'what happens if...' explainers in rounded 3D cartoon style (Zack D Films format)",
+  "language": "en",
+  "audience": "Broad curious viewers 13-45 who watch explainers on Shorts",
+  "persona": "A calm, urgent narrator with short sentences and numbers said out loud. Playful but never silly about danger.",
+  "narrator": {
+    "provider": "gemini",
+    "voice": "Charon",
+    "speed": 1,
+    "style": "calm urgent documentary narrator, slows down for the twist, a light smile on the punchline",
+    "secPerWord": 0.56
+  },
+  "visual": {
+    "theme": "toon3d",
+    "mode": "3d",
+    "notes": "Rounded toon 3D character, miniature cross-section/inside-the-body shots, new shot every 2.5-3.5 s, big high-contrast headline only on key beats."
+  },
+  "pacing": {
+    "targetSeconds": [
+      55,
+      90
+    ],
+    "targetWords": [
+      118,
+      175
+    ],
+    "cutEverySeconds": [
+      2.5,
+      4
+    ],
+    "reHookEverySeconds": [
+      8,
+      10
+    ],
+    "firstShotSeconds": 2.5,
+    "maxSeconds": 180
+  },
+  "hook": {
+    "archetypes": [
+      "visual pattern interrupt (mundane action, then impossible inside world)",
+      "cold-open story",
+      "myth bust",
+      "relatable pain point"
+    ],
+    "rule": "The first frame shows something strange happening, never a title card."
+  },
+  "topicPillars": [
+    "what happens if you...",
+    "inside the body",
+    "history disaster explained",
+    "myth bust",
+    "how X really works"
+  ],
+  "seedQueries": [
+    "what happens if you swallow",
+    "what happens inside your body when",
+    "how it actually works"
+  ],
+  "sourceHierarchy": "science",
+  "sensitivities": [
+    "medical advice",
+    "dangerous imitation",
+    "graphic injury"
+  ],
+  "bannedClaims": [
+    "medical advice presented as fact without a source",
+    "unverified statistics"
+  ],
+  "publish": {
+    "hashtags": [
+      "#shorts",
+      "#science",
+      "#didyouknow",
+      "#animation"
+    ],
+    "pinnedCommentStyle": "ask a follow-up what-if question",
+    "aiDisclosure": true
+  }
+}

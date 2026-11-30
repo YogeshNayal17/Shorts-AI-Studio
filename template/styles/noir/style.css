@@ -1,0 +1,10 @@
+@font-face { font-family: 'Special Elite'; src: url('assets/fonts/special-elite-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      :root { --font-display: "Special Elite", "Courier New", monospace; }
+      html, body { background: #e6e2d8; }
+      .txt { color: #111; background: #f6f2e6; border: 6px solid #111; border-radius: 0; transform: rotate(-1deg); padding: 16px 38px; letter-spacing: 0.04em; -webkit-text-stroke: 0; font-size: 88px !important;
+        box-shadow: 10px 10px 0 #111; clip-path: polygon(0 0, 97% 0, 100% 18%, 100% 100%, 3% 100%, 0 82%); }
+      .txt.gold { background: #f6f2e6; }
+      .txt.red { background: #111; color: #f6f2e6; }
+      .grp span { color: #f6f2e6; font-size: 66px; letter-spacing: 0.02em; -webkit-text-stroke: 14px #111; text-shadow: 4px 6px 0 #111; }
+      #bar { background: #f6f2e6; border: 5px solid #111; border-radius: 0; }
+      #barfill { background: #111; }

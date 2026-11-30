@@ -1,0 +1,4 @@
+{
+  "kenney-blocky": { "dir": "kenney-blocky", "models": ["character-a", "character-b", "character-c", "character-d", "character-e", "character-f", "character-g", "character-h"], "textures": ["texture-a", "texture-b", "texture-c", "texture-d", "texture-e", "texture-f", "texture-g", "texture-h"], "licence": "CC0 (Kenney)" },
+  "kaykit": { "dir": "kaykit-adventurers", "models": ["Knight", "Mage", "Rogue"], "licence": "CC0 (Kay Lousberg)" }
+}

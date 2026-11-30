@@ -1,0 +1,30 @@
+@font-face { font-family: 'Bangers'; src: url('assets/fonts/bangers-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      :root { --ink: #111111; --white: #ffffff; --gold: #ffd23f; --red: #ff4d4d; --font-display: "Bangers", "Archivo Black", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #7fd3e8; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); color: var(--white); }
+      .fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #gl3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      .shot { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      /* headline: rounded sticker pill, always in the top zone (engine pins top: 300px) */
+      .txt {
+        position: absolute; left: 140px; width: 800px; text-align: center; text-transform: uppercase;
+        line-height: 1.0; letter-spacing: 0.03em; color: var(--ink); opacity: 0; padding: 16px 28px;
+        background: var(--white); border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 10px 0 var(--ink);
+        transform: rotate(-1.5deg);
+      }
+      .txt.gold { background: var(--gold); }
+      .txt.red { background: var(--red); color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+      .txt.sm { letter-spacing: 0.08em; }
+      #caps { position: absolute; left: 150px; width: 780px; bottom: 700px; height: 210px; display: flex; align-items: flex-end; justify-content: center; }
+      .grp { position: absolute; left: 0; bottom: 0; width: 780px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; opacity: 0; }
+      .grp span {
+        font-size: 76px; line-height: 1.02; color: var(--white); display: inline-block; letter-spacing: 0.03em;
+        -webkit-text-stroke: 14px #111111; paint-order: stroke fill; text-shadow: 0 8px 0 #111111;
+      }
+      #bar { position: absolute; left: 140px; top: 1450px; width: 800px; height: 18px; background: #111; border: 5px solid #111; border-radius: 12px; overflow: hidden; }
+      #barfill { position: absolute; left: 0; top: 0; height: 18px; width: 800px; background: var(--gold); }
+      #frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; pointer-events: none; }
+      #flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #ffffff; opacity: 0; }

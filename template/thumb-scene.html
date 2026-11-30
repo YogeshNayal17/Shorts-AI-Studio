@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+<!--HEAD-->
+    <style>
+      @font-face { font-family: 'Bangers'; src: url('assets/fonts/bangers-400.woff2') format('woff2'); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: #111; }
+      #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; font-family: 'Bangers', 'Archivo Black', Impact, sans-serif; }
+      .abs { position: absolute; }
+      #bg { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; }
+      #gl { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; }
+      .type { position: absolute; text-align: center; text-transform: uppercase; line-height: .88; letter-spacing: .01em; color: #ffe14a;
+        -webkit-text-stroke: 0.09em #111; paint-order: stroke fill; text-shadow: 0 0.06em 0 #111, 0 0.10em 0 rgba(0,0,0,.35); white-space: nowrap; }
+      .type.red { color: #ff3b30; }
+      .type.white { color: #ffffff; }
+      .pill { position: absolute; text-transform: uppercase; background: #fff; color: #111; border: 0.12em solid #111; border-radius: 0.5em; padding: 0.12em 0.5em; box-shadow: 0 0.12em 0 #111; white-space: nowrap; }
+      svg { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+      <div class="clip" id="bgwrap" data-start="0" data-duration="{{DURATION}}" data-track-index="0"><div id="bg"></div></div>
+      <div class="clip" id="glwrap" data-start="0" data-duration="{{DURATION}}" data-track-index="1"><canvas id="gl" width="{{W}}" height="{{H}}" data-layout-allow-overflow></canvas></div>
+      <div class="clip" id="fg" data-start="0" data-duration="{{DURATION}}" data-track-index="2">
+        <svg id="marks" viewBox="0 0 {{W}} {{H}}"></svg>
+        <div class="type" id="t1"></div><div class="type" id="t2"></div><div class="type" id="tl"></div><div class="type" id="tr"></div><div class="pill" id="pill"></div>
+      </div>
+    </div>
+    <script>
+/*KIT*/
+    </script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: {{DURATION}} }, 0);
+      window.__timelines["main"] = tl;
+
+      const SPEC = {{SPEC}};
+      const W = {{W}}, H = {{H}}, TALL = H > W;
+      TOON.look(window.LOOK || {});
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.setScissorTest(true);
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xcfa070, 1.1));
+      const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 6, 6); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffd9a0, 0.9); rim.position.set(-5, 3, -4); scene.add(rim);
+
+      const mk = (spec, i) => TOON.makeProp(Object.assign({}, spec), i);
+      const heroAsset = SPEC.assets.hero;
+      const el = (id) => document.getElementById(id);
+      const $ = el;
+
+      function makeHero(mood, ex) {
+        const g = mk(heroAsset, 0);
+        const n = g.userData.npc;
+        TOON.setMood(n, mood, ex);
+        n.armL.rotation.set(0, 0, -0.2); n.armR.rotation.set(0, 0, 0.2);
+        n.shadow.visible = false;
+        return g;
+      }
+      // Per-variant 3D content ------------------------------------------------------------
+      const V = SPEC.variants.map((v, i) => {
+        const g = new THREE.Group(); g.visible = false; scene.add(g);
+        const o = { v, g, cams: [] };
+        if (v.layout === "face") {
+          const h = makeHero(v.mood || "shock", v.exaggerate || 1.5); h.rotation.y = v.turn ?? 0.28; g.add(h);
+          o.cams.push({ target: [0, 2.3, 0], span: v.span || (TALL ? 4.4 : 3.5), shift: v.shift ?? 0, az: 0.12, roll: 0.07, rect: [0, 0, W, H], hero: h });
+        } else if (v.layout === "scene") {
+          const ch = mk(SPEC.assets.chariot, 1); ch.position.set(0.4, 0.55, 0); g.add(ch);
+          (SPEC.assets.horses || []).forEach((hs, k) => { const hh = mk(hs, 2 + k); hh.position.set(-2.3, 0, k ? -0.45 : 0.4); g.add(hh); });
+          const hero = makeHero(v.mood || "shock", 1.4); hero.scale.setScalar(0.65); hero.position.set(0.4, 0.55 + 0.56, 0); g.add(hero);
+          const sh = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), new THREE.MeshBasicMaterial({ color: 0x4a2a10, transparent: true, opacity: 0.45 })); sh.rotation.x = -Math.PI / 2; sh.position.set(0.4, 0.01, 0); g.add(sh);
+          const gnd = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicMaterial({ color: 0xb98a4e })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(-0.5, -0.02, 0); g.add(gnd);
+          o.cams.push({ target: [TALL ? -0.55 : -0.9, 1.6, 0], span: v.span || (TALL ? 8.4 : 5.2), shift: v.shift ?? (TALL ? -0.5 : 0), az: TALL ? -0.18 : -0.35, el: 0.08, roll: 0.0, rect: [0, 0, W, H], gap: new THREE.Vector3(0.4, 0.3, 0.6) });
+        } else if (v.layout === "versus") {
+          const a = makeHero(v.moodL || "neutral", 1.0), b = makeHero(v.moodR || "shock", 1.6);
+          a.rotation.y = 0.25; b.rotation.y = -0.25; g.add(a); g.add(b);
+          a.position.x = -6; b.position.x = 6;
+          const half = W / 2;
+          o.cams.push({ target: [-6, 2.3, 0], span: v.span || (TALL ? 5.4 : 3.8), shift: 0, az: 0.0, roll: -0.05, rect: [0, 0, half, H] });
+          o.cams.push({ target: [6, 2.3, 0], span: v.span || (TALL ? 5.4 : 3.8), shift: 0, az: 0.0, roll: 0.05, rect: [half, 0, half, H] });
+        }
+        return o;
+      });
+      const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+      const sizeText = (node, text, maxW, maxFont, minFont = 40) => {
+        const words = text.toUpperCase().split(/\s+/);
+        const longest = Math.max(...words.map((w) => w.length));
+        const lines = TALL && words.length > 1 ? words : [text.toUpperCase()];
+        const widest = Math.max(...lines.map((l) => l.length));
+        const fs = Math.max(minFont, Math.min(maxFont, maxW / (widest * 0.5)));
+        node.innerHTML = lines.join("<br>");
+        node.style.fontSize = fs + "px";
+        node.style.whiteSpace = "nowrap";
+        return { fs, lines: lines.length };
+      };
+      const place = (node, x, y, w) => { node.style.left = x + "px"; node.style.top = y + "px"; node.style.width = w + "px"; node.style.display = "block"; };
+      const hide = (...ids) => ids.forEach((i) => ($(i).style.display = "none"));
+
+      function draw(t) {
+        const idx = Math.max(0, Math.min(V.length - 1, Math.floor(t)));
+        const o = V[idx], v = o.v;
+        V.forEach((x, i) => (x.g.visible = i === idx));
+        // background
+        const bg = $("bg");
+        const pal = v.palette || SPEC.palette;
+        if (v.layout === "versus") bg.style.background = `linear-gradient(90deg, ${pal.left || "#2b5fd9"} 0 50%, ${pal.right || "#d4261c"} 50% 100%)`;
+        else bg.style.background = `repeating-conic-gradient(from 0deg at ${TALL ? "50% 52%" : "70% 52%"}, ${pal.a || "#ffd23f"} 0deg 7deg, ${pal.b || "#ff8a1a"} 7deg 14deg)`;
+        // 3D
+        renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.clear(); renderer.setScissorTest(true);
+        let gapScreen = null;
+        for (const c of o.cams) {
+          const [rx, ry, rw, rh] = c.rect;
+          renderer.setViewport(rx, H - ry - rh, rw, rh);
+          renderer.setScissor(rx, H - ry - rh, rw, rh);
+          cam.aspect = rw / rh;
+          const fov = (28 * Math.PI) / 180;
+          const d = c.span / 2 / Math.tan(fov / 2);
+          const az = c.az || 0, el = c.el || 0.05;
+          cam.position.set(c.target[0] + Math.sin(az) * d, c.target[1] + Math.sin(el) * d + 0.1, c.target[2] + Math.cos(az) * d);
+          cam.lookAt(c.target[0], c.target[1] + (c.shift || 0), c.target[2]);
+          cam.rotateZ(c.roll || 0);
+          cam.updateProjectionMatrix();
+          renderer.render(scene, cam);
+          if (c.gap) { const p = c.gap.clone().project(cam); gapScreen = [(p.x * 0.5 + 0.5) * rw + rx, (-p.y * 0.5 + 0.5) * rh + ry]; }
+        }
+        // text and marks
+        hide("t1", "t2", "tl", "tr", "pill");
+        const marks = $("marks"); marks.innerHTML = "";
+        const svg = (s) => (marks.innerHTML += s);
+        if (v.layout === "versus") {
+          const a = sizeText($("tl"), v.left || "", W / 2 - 40, TALL ? 190 : 150);
+          const b = sizeText($("tr"), v.right || "", W / 2 - 40, TALL ? 190 : 150); $("tr").classList.add("white");
+          place($("tl"), 20, TALL ? H * 0.04 : H * 0.06, W / 2 - 40); place($("tr"), W / 2 + 20, TALL ? H * 0.04 : H * 0.06, W / 2 - 40);
+          if (v.text) { const s = sizeText($("t1"), v.text, W - 80, TALL ? 230 : 190); $("t1").classList.add("red"); place($("t1"), 40, H * (TALL ? 0.8 : 0.78), W - 80); }
+          svg(`<line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${H}" stroke="#111" stroke-width="14"/><circle cx="${W / 2}" cy="${H * 0.52}" r="${TALL ? 70 : 62}" fill="#fff" stroke="#111" stroke-width="10"/><text x="${W / 2}" y="${H * 0.52 + (TALL ? 26 : 22)}" font-family="Bangers" font-size="${TALL ? 78 : 66}" text-anchor="middle" fill="#111">VS</text>`);
+        } else {
+          const maxW = TALL ? W - 80 : W * 0.5;
+          const r = sizeText($("t1"), v.text || "", maxW, TALL ? 300 : 250);
+          $("t1").classList.remove("red", "white"); if (v.textColor) $("t1").classList.add(v.textColor);
+          const top = TALL ? H * 0.035 : H * 0.12;
+          place($("t1"), TALL ? 40 : 40, top, maxW);
+          if (!TALL) $("t1").style.textAlign = "left"; else $("t1").style.textAlign = "center";
+          if (v.sub) {
+            const p = $("pill"); p.textContent = v.sub.toUpperCase(); p.style.fontSize = (TALL ? 62 : 54) + "px"; p.style.display = "block";
+            p.style.left = (TALL ? (W - Math.min(W - 80, v.sub.length * 34)) / 2 : 48) + "px"; p.style.top = (TALL && v.layout === "face" ? H * 0.9 : TALL ? top + r.fs * 0.9 * r.lines + 30 : top + r.fs * 0.9 * r.lines + 24) + "px";
+            p.style.transform = "rotate(-2deg)";
+          }
+          if (gapScreen) {
+            const [gx, gy] = gapScreen;
+            svg(`<ellipse cx="${gx}" cy="${gy}" rx="${TALL ? 120 : 110}" ry="${TALL ? 46 : 42}" fill="none" stroke="#ff2a1c" stroke-width="16" stroke-dasharray="26 14"/>`);
+            const ax = gx + (TALL ? 210 : 230), ay = gy + (TALL ? 260 : 170);
+            svg(`<g transform="translate(${ax} ${ay}) rotate(-148)"><path d="M0,-34 L150,-34 L150,-78 L250,0 L150,78 L150,34 L0,34 Z" fill="#ff2a1c" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M0,-34 L150,-34 L150,-78 L250,0 L150,78 L150,34 L0,34 Z" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/></g>`);
+          }
+        }
+      }
+      draw(0);
+      window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+    </script>
+  </body>
+</html>

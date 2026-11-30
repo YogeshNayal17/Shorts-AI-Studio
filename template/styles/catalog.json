@@ -1,0 +1,114 @@
+[
+    {
+        "id":  "toon3d",
+        "name":  "Toon 3D",
+        "blurb":  "Rounded cartoon figures, ink outlines, bright flat colours. The studio default.",
+        "bestFor":  "explainers, stories, family-friendly channels",
+        "font":  "Bangers",
+        "characters":  "Kenney Mini, Vuena, KayKit and Quaternius characters, picked by tags"
+    },
+    {
+        "id":  "comic-pop",
+        "name":  "Comic Pop",
+        "blurb":  "Thick ink lines, halftone dots and loud primary colours, like a printed comic page.",
+        "bestFor":  "action, hype, fun facts, superhero energy",
+        "font":  "Bangers",
+        "characters":  "Quaternius, KayKit and Vuena characters"
+    },
+    {
+        "id":  "minecraft",
+        "name":  "Blocky Voxel",
+        "blurb":  "Everything is built from cubes with pixel textures: block characters, block trees, block clouds.",
+        "bestFor":  "gaming, how-it-works, challenges, kids",
+        "font":  "Silkscreen",
+        "characters":  "Kenney Blocky and Vuena blocky characters"
+    },
+    {
+        "id":  "pixel",
+        "name":  "Pixel Art 16-bit",
+        "blurb":  "Low-resolution retro game look: 16-colour palette, dithering, chunky pixels.",
+        "bestFor":  "retro, tech history, nostalgia, gaming",
+        "font":  "Press Start 2P",
+        "characters":  "Kenney Animated (retro) and Kenney Mini toy characters"
+    },
+    {
+        "id":  "paper",
+        "name":  "Paper Cut-out",
+        "blurb":  "Layered cut paper with white edges and soft drop shadows on a cardboard stage.",
+        "bestFor":  "folk tales, culture, calm storytelling",
+        "font":  "Chewy",
+        "characters":  "Kenney Mini characters squashed flat like cut-out puppets"
+    },
+    {
+        "id":  "anime",
+        "name":  "Anime Cel",
+        "blurb":  "Big sparkly eyes, crisp cel shading, glowing sky, thin coloured lines, drifting petals.",
+        "bestFor":  "drama, emotion, myths, heroes",
+        "font":  "Anton",
+        "characters":  "Quaternius (ninjas, kimono, witches, elves...) and Kenney Animated characters"
+    },
+    {
+        "id":  "lowpoly",
+        "name":  "Low-Poly",
+        "blurb":  "Faceted flat-shaded shapes and sunset gradients, no outlines.",
+        "bestFor":  "nature, travel, science, calm tech",
+        "font":  "Rubik",
+        "characters":  "KayKit Adventurers and Skeletons, Quaternius RPG characters"
+    },
+    {
+        "id":  "clay",
+        "name":  "Claymation",
+        "blurb":  "Soft matte clay with fingerprint texture and a miniature tilt-shift blur.",
+        "bestFor":  "friendly explainers, kids, food, comedy",
+        "font":  "Fredoka",
+        "characters":  "Kenney Mini toy characters and Quaternius cute monsters"
+    },
+    {
+        "id":  "watercolor",
+        "name":  "Storybook Watercolor",
+        "blurb":  "Washed-out colour, wobbly ink lines, pigment edges and paper grain.",
+        "bestFor":  "fairy tales, history, gentle stories",
+        "font":  "Caveat Brush",
+        "characters":  "Quaternius and Kenney Mini characters"
+    },
+    {
+        "id":  "neon",
+        "name":  "Neon Synthwave",
+        "blurb":  "Dark night, glowing neon outlines, grid floor and a striped sun, with bloom.",
+        "bestFor":  "tech, crime, space, the future",
+        "font":  "Orbitron",
+        "characters":  "Kenney Animated, Vuena blocky and the Quaternius robot"
+    },
+    {
+        "id":  "blueprint",
+        "name":  "Blueprint",
+        "blurb":  "White technical line-art on a blue drafting grid.",
+        "bestFor":  "engineering, inventions, how things work, finance",
+        "font":  "Share Tech Mono",
+        "characters":  "Quaternius robot, Vuena and Kenney Mini characters"
+    },
+    {
+        "id":  "noir",
+        "name":  "Ink Noir",
+        "blurb":  "Black-and-white hatching, heavy ink lines and film grain on old paper.",
+        "bestFor":  "mystery, true crime, the dark side of history",
+        "font":  "Special Elite",
+        "characters":  "Quaternius characters (suits, doctors, old classy...)"
+    },
+    {
+        "id":  "stickman",
+        "name":  "Stickman Sketch",
+        "blurb":  "Bold black-ink stickman figures on a clean sketchbook stage with hand-drawn outlines.",
+        "bestFor":  "explainers, comedy, storytelling, facts, commentary",
+        "font":  "Caveat Brush",
+        "characters":  "Rigged & animated CC0 Stickman pack (hero, king, wizard, suit, knight, female)"
+    },
+    {
+        "id":  "folk-puppet",
+        "name":  "Folk Puppet 2D",
+        "blurb":  "Minimalist 2D articulated puppets with crisp ink outlines, warm parchment diorama stage, and clean negative space.",
+        "bestFor":  "mythology, epics, Indian history, folk tales",
+        "font":  "Rubik",
+        "characters":  "Articulated 2D folk-puppet characters with cultural headgear, dhotis, beards and weapons"
+    }
+]

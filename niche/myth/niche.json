@@ -1,0 +1,101 @@
+{
+  "name": "Untold Myths",
+  "niche": "Mythology and unheard stories (Indian epics and Puranas, with famous-anchor framing)",
+  "language": "en",
+  "audience": "Broad Indian/diaspora English-speaking viewers who know the big names (Karna, Krishna, Arjuna, Draupadi, Hanuman, Shiva) but not the minor ones",
+  "persona": "A calm, slightly ominous storyteller who respects the source. Never mocks worship traditions.",
+  "narrator": {
+    "provider": "gemini",
+    "voice": "Algenib",
+    "speed": 1,
+    "style": "low, measured, hushed on setups, slower on the twist, one clear beat of silence before the reveal",
+    "secPerWord": 0.56
+  },
+  "visual": {
+    "theme": "toon3d",
+    "mode": "3d",
+    "look": {
+      "sky": "#f0a35e",
+      "ground": "#b98a4e",
+      "hero": "#f3efe4",
+      "cloth2": "#c9a227",
+      "accent": "#d4442f",
+      "hair": "#2a1a12"
+    },
+    "notes": "Rounded toon 3D (Zack D style): epic-dusk palette, one named character per beat with story props (chariot, horse, elephant, conch, mace, bow, gate), a new shot every 2.5-4 s. The old 2D comic look stays available as theme comic (fallback, or 2D hybrid shots)."
+  },
+  "pacing": {
+    "targetSeconds": [
+      55,
+      90
+    ],
+    "targetWords": [
+      118,
+      175
+    ],
+    "cutEverySeconds": [
+      2.5,
+      4
+    ],
+    "reHookEverySeconds": [
+      8,
+      10
+    ],
+    "firstShotSeconds": 2.5,
+    "maxSeconds": 180
+  },
+  "hook": {
+    "archetypes": [
+      "curiosity gap",
+      "stake",
+      "contrarian (common belief vs text)",
+      "in-media-res",
+      "withheld reveal"
+    ],
+    "rule": "Lead with the famous anchor name, not the obscure one."
+  },
+  "topicPillars": [
+    "unheard myth with a twist",
+    "a morally sharp choice",
+    "who was X really",
+    "a strange object or place",
+    "common belief vs what the text says"
+  ],
+  "seedQueries": [
+    "unheard mahabharata stories",
+    "karna untold story",
+    "puranic stories you were never told"
+  ],
+  "sourceHierarchy": "scripture",
+  "sensitivities": [
+    "living worship traditions",
+    "caste/sect claims",
+    "real shrines"
+  ],
+  "bannedClaims": [
+    "presenting folk retellings as scripture",
+    "invented verse numbers",
+    "invented dialogue presented as scripture"
+  ],
+  "publish": {
+    "hashtags": [
+      "#shorts",
+      "#mythology",
+      "#mahabharata",
+      "#storytime"
+    ],
+    "pinnedCommentStyle": "ask which version of the story the viewer heard",
+    "aiDisclosure": true
+  },
+  "id": "myth",
+  "skills": {
+    "topic": "myth-topic-selection",
+    "research": "myth-research",
+    "style": "myth-style",
+    "entry": "mythology-shorts"
+  },
+  "setup": {
+    "status": "ready",
+    "readyAt": "2026-11-28"
+  }
+}

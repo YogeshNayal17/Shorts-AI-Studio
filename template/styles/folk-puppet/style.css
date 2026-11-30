@@ -1,0 +1,21 @@
+@font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-800.woff2') format('woff2'); font-weight: 800; font-style: normal; }
+:root { --font-display: "Rubik", "Archivo Black", sans-serif; }
+html, body { background: #b8823c; }
+/* Warm mustard callout badge with dashed inner border (matches traditional folk-diorama labels) */
+.txt {
+  color: #4a1208; background: #f4b942; border: 5px solid #2b1507; border-radius: 22px;
+  outline: 3px dashed #4a1208; outline-offset: -11px;
+  box-shadow: 0 8px 20px rgba(24, 12, 4, 0.35); transform: rotate(-0.6deg);
+  padding: 18px 42px; letter-spacing: 0.02em; -webkit-text-stroke: 0; font-size: 76px !important;
+}
+.txt.gold { background: #f4b942; color: #4a1208; }
+.txt.red { background: #a8281c; color: #fdf4e3; outline-color: #f4b942; }
+/* Clean lower-third subtitles in the dark vignette — no harsh comic stroke */
+.grp span {
+  font-family: "Rubik", sans-serif; font-size: 58px; font-weight: 800;
+  color: #f7f1e3; -webkit-text-stroke: 0;
+  text-shadow: 0 3px 12px rgba(10, 5, 2, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
+  letter-spacing: 0.01em;
+}
+/* Hide progress bar so nothing cuts across characters' ankles */
+#bar { display: none; }

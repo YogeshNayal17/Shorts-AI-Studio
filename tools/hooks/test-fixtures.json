@@ -1,0 +1,12 @@
+[
+  { "name": "cursor: read env file -> deny", "script": "guard-secrets", "input": { "file_path": "C:\\x\\shorts-studio-v1.1\\.env.local" }, "expect": "deny" },
+  { "name": "cursor: read env.example -> allow", "script": "guard-secrets", "input": { "file_path": "C:\\x\\.env.example" }, "expect": "allow" },
+  { "name": "cursor: read normal file -> allow", "script": "guard-secrets", "input": { "file_path": "C:\\x\\a.mjs" }, "expect": "allow" },
+  { "name": "cursor: shell cat env -> deny", "script": "guard-secrets", "input": { "command": "Get-Content shorts-studio-v1.1/.env.local" }, "expect": "deny" },
+  { "name": "cursor: shell build -> allow", "script": "guard-secrets", "input": { "command": "node tools/build.mjs some-episode --check" }, "expect": "allow" },
+  { "name": "cursor: shell dump env vars -> deny", "script": "guard-secrets", "input": { "command": "printenv" }, "expect": "deny" },
+  { "name": "claude: Read env file -> deny", "script": "guard-secrets", "input": { "tool_name": "Read", "tool_input": { "file_path": "/x/.env.local" } }, "expect": "deny" },
+  { "name": "claude: Read normal -> allow", "script": "guard-secrets", "input": { "tool_name": "Read", "tool_input": { "file_path": "/x/README.md" } }, "expect": "allow" },
+  { "name": "claude: Bash cat env -> deny", "script": "guard-secrets", "input": { "tool_name": "Bash", "tool_input": { "command": "cat .env.local" } }, "expect": "deny" },
+  { "name": "claude: Bash node tool -> allow", "script": "guard-secrets", "input": { "tool_name": "Bash", "tool_input": { "command": "node tools/niche.mjs list" } }, "expect": "allow" }
+]

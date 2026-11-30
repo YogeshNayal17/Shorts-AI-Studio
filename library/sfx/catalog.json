@@ -1,0 +1,331 @@
+[
+  {
+    "name": "whoosh-a",
+    "file": "whoosh-a.mp3",
+    "kind": "whoosh",
+    "hitAt": 0.25,
+    "tags": [
+      "cut"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "whoosh-b",
+    "file": "whoosh-b.mp3",
+    "kind": "whoosh",
+    "hitAt": 0.25,
+    "tags": [
+      "cut"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "impact-a",
+    "file": "impact-a.mp3",
+    "kind": "impact",
+    "hitAt": 0,
+    "tags": [
+      "beat"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "impact-b",
+    "file": "impact-b.mp3",
+    "kind": "impact",
+    "hitAt": 0,
+    "tags": [
+      "beat"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "riser",
+    "file": "riser.mp3",
+    "kind": "riser",
+    "hitAt": 10,
+    "tags": [
+      "build"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "body",
+    "file": "body.mp3",
+    "kind": "ambience",
+    "hitAt": 0,
+    "tags": [
+      "body"
+    ],
+    "source": "studio (existing)"
+  },
+  {
+    "name": "synth-whoosh-short",
+    "file": "synth-whoosh-short.wav",
+    "kind": "whoosh",
+    "dur": 0.5,
+    "hitAt": 0.22,
+    "tags": [
+      "cut",
+      "transition"
+    ],
+    "peakDb": -6.9,
+    "meanDb": -21.6,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-whoosh-long",
+    "file": "synth-whoosh-long.wav",
+    "kind": "whoosh",
+    "dur": 0.9,
+    "hitAt": 0.45,
+    "tags": [
+      "cut",
+      "transition",
+      "slow"
+    ],
+    "peakDb": -8.7,
+    "meanDb": -23.3,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-swoosh-up",
+    "file": "synth-swoosh-up.wav",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "hitAt": 0.5,
+    "tags": [
+      "transition",
+      "rise"
+    ],
+    "peakDb": -8.4,
+    "meanDb": -18.9,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-swoosh-down",
+    "file": "synth-swoosh-down.wav",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "hitAt": 0.1,
+    "tags": [
+      "transition",
+      "fall"
+    ],
+    "peakDb": -3.9,
+    "meanDb": -16.1,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-impact-boom",
+    "file": "synth-impact-boom.wav",
+    "kind": "impact",
+    "dur": 1.8,
+    "hitAt": 0,
+    "tags": [
+      "twist",
+      "reveal",
+      "title"
+    ],
+    "peakDb": 0,
+    "meanDb": -13.4,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-impact-hit",
+    "file": "synth-impact-hit.wav",
+    "kind": "impact",
+    "dur": 0.7,
+    "hitAt": 0,
+    "tags": [
+      "beat",
+      "emphasis"
+    ],
+    "peakDb": 0,
+    "meanDb": -14,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-impact-soft",
+    "file": "synth-impact-soft.wav",
+    "kind": "impact",
+    "dur": 0.9,
+    "hitAt": 0,
+    "tags": [
+      "beat",
+      "soft"
+    ],
+    "peakDb": -3.3,
+    "meanDb": -16.5,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-riser-3s",
+    "file": "synth-riser-3s.wav",
+    "kind": "riser",
+    "dur": 3,
+    "hitAt": 3,
+    "tags": [
+      "build",
+      "before-twist"
+    ],
+    "peakDb": -4.1,
+    "meanDb": -17.6,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-riser-1.5s",
+    "file": "synth-riser-1.5s.wav",
+    "kind": "riser",
+    "dur": 1.5,
+    "hitAt": 1.5,
+    "tags": [
+      "build",
+      "short"
+    ],
+    "peakDb": -4.6,
+    "meanDb": -17.3,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-braam",
+    "file": "synth-braam.wav",
+    "kind": "impact",
+    "dur": 2,
+    "hitAt": 0,
+    "tags": [
+      "twist",
+      "ominous",
+      "reveal"
+    ],
+    "peakDb": -3.2,
+    "meanDb": -17.3,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-heartbeat",
+    "file": "synth-heartbeat.wav",
+    "kind": "ambience",
+    "dur": 1.3,
+    "hitAt": 0,
+    "tags": [
+      "tension",
+      "danger"
+    ],
+    "peakDb": -1.3,
+    "meanDb": -17.6,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-pop",
+    "file": "synth-pop.wav",
+    "kind": "ui",
+    "dur": 0.18,
+    "hitAt": 0,
+    "tags": [
+      "label",
+      "headline"
+    ],
+    "peakDb": -0.1,
+    "meanDb": -14,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-tick",
+    "file": "synth-tick.wav",
+    "kind": "ui",
+    "dur": 0.08,
+    "hitAt": 0,
+    "tags": [
+      "label",
+      "counter"
+    ],
+    "peakDb": -10.9,
+    "meanDb": -30.8,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-ding",
+    "file": "synth-ding.wav",
+    "kind": "ui",
+    "dur": 1.3,
+    "hitAt": 0,
+    "tags": [
+      "correct",
+      "payoff"
+    ],
+    "peakDb": -1.9,
+    "meanDb": -18.3,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-sparkle",
+    "file": "synth-sparkle.wav",
+    "kind": "ui",
+    "dur": 1,
+    "hitAt": 0,
+    "tags": [
+      "payoff",
+      "magic"
+    ],
+    "peakDb": -4.3,
+    "meanDb": -17.7,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-sting-suspense",
+    "file": "synth-sting-suspense.wav",
+    "kind": "sting",
+    "dur": 2.2,
+    "hitAt": 0,
+    "tags": [
+      "suspense",
+      "reveal"
+    ],
+    "peakDb": -5.7,
+    "meanDb": -20.9,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-glitch",
+    "file": "synth-glitch.wav",
+    "kind": "ui",
+    "dur": 0.4,
+    "hitAt": 0,
+    "tags": [
+      "glitch",
+      "cut"
+    ],
+    "peakDb": -7.1,
+    "meanDb": -17.5,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-shutter",
+    "file": "synth-shutter.wav",
+    "kind": "ui",
+    "dur": 0.3,
+    "hitAt": 0,
+    "tags": [
+      "photo",
+      "freeze"
+    ],
+    "peakDb": -6.5,
+    "meanDb": -32.6,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  },
+  {
+    "name": "synth-swell-reverse",
+    "file": "synth-swell-reverse.wav",
+    "kind": "riser",
+    "dur": 2,
+    "hitAt": 2,
+    "tags": [
+      "build",
+      "reverse-cymbal"
+    ],
+    "peakDb": -8.1,
+    "meanDb": -26,
+    "source": "synthesized by tools/sfx-synth.mjs (CC0 by the studio)"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeReadFile": [{ "command": "node tools/hooks/guard-secrets.mjs", "failClosed": false }],
+    "beforeShellExecution": [{ "command": "node tools/hooks/guard-secrets.mjs", "failClosed": false }],
+    "afterFileEdit": [{ "command": "node tools/hooks/lint-episode.mjs", "matcher": "Write|TabWrite" }],
+    "stop": [{ "command": "node tools/hooks/gate-followup.mjs", "loop_limit": 1 }]
+  }
+}

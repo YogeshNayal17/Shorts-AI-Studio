@@ -1,0 +1,49 @@
+{
+  "name": "TODO display name of the channel",
+  "niche": "TODO one-line description of the niche",
+  "language": "en",
+  "audience": "TODO who watches: age, region, what they already know, what they come for",
+  "persona": "TODO the narrator's character in one sentence (tone, attitude, what they never do)",
+  "narrator": {
+    "provider": "gemini",
+    "voice": "Algenib",
+    "speed": 1,
+    "style": "TODO delivery notes: pace, volume, where to slow down, where to leave silence",
+    "secPerWord": 0.56
+  },
+  "visual": {
+    "theme": "toon3d",
+    "mode": "3d",
+    "look": {
+      "sky": "#8fd3f4",
+      "ground": "#7fb069",
+      "hero": "#f3efe4",
+      "cloth2": "#4a6fa5",
+      "accent": "#e4572e",
+      "hair": "#2a1a12"
+    },
+    "notes": "TODO palette mood, typical sets, recurring characters and props, camera feel"
+  },
+  "pacing": {
+    "targetSeconds": [55, 90],
+    "targetWords": [118, 175],
+    "cutEverySeconds": [2.5, 4],
+    "reHookEverySeconds": [8, 10],
+    "firstShotSeconds": 2.5,
+    "maxSeconds": 180
+  },
+  "hook": {
+    "archetypes": ["curiosity gap", "stake", "contrarian (common belief vs truth)", "in-media-res", "withheld reveal"],
+    "rule": "TODO the one hook rule that matters most for this audience (e.g. lead with the name viewers already know)"
+  },
+  "topicPillars": ["TODO pillar 1", "TODO pillar 2", "TODO pillar 3"],
+  "seedQueries": ["TODO search query 1", "TODO search query 2"],
+  "sourceHierarchy": "TODO scripture | science | history | tech | true-events",
+  "sensitivities": [],
+  "bannedClaims": [],
+  "publish": {
+    "hashtags": ["#shorts", "TODO #niche-tag"],
+    "pinnedCommentStyle": "TODO how the pinned comment invites an opinion",
+    "aiDisclosure": true
+  }
+}

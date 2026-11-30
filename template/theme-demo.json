@@ -1,0 +1,125 @@
+{
+    "duration":  5,
+    "at":  1.9,
+    "headline":  "WHAT A\u003cbr\u003eTWIST!",
+    "words":  [
+                  {
+                      "text":  "This",
+                      "start":  0.5,
+                      "end":  0.75
+                  },
+                  {
+                      "text":  "is",
+                      "start":  0.75,
+                      "end":  0.95
+                  },
+                  {
+                      "text":  "how",
+                      "start":  0.95,
+                      "end":  1.2
+                  },
+                  {
+                      "text":  "your",
+                      "start":  1.2,
+                      "end":  1.5
+                  },
+                  {
+                      "text":  "story",
+                      "start":  1.5,
+                      "end":  2.1
+                  },
+                  {
+                      "text":  "will",
+                      "start":  2.1,
+                      "end":  2.5
+                  },
+                  {
+                      "text":  "look.",
+                      "start":  2.5,
+                      "end":  3.4
+                  }
+              ],
+    "hero":  {
+                 "outfit":  "tunic",
+                 "tags":  [
+                              "hero",
+                              "casual",
+                              "male"
+                          ]
+             },
+    "shots":  [
+                  {
+                      "t0":  0,
+                      "cam":  "wide",
+                      "set":  "stage",
+                      "action":  "talk",
+                      "mood":  "happy",
+                      "hero":  {
+                                   "x":  -1.15,
+                                   "z":  0.4,
+                                   "ry":  0.4,
+                                   "s":  1
+                               },
+                      "focus":  [
+                                    0,
+                                    1.2,
+                                    0
+                                ],
+                      "zoom":  1.5,
+                      "dy":  190,
+                      "props":  [
+                                    {
+                                        "type":  "npc",
+                                        "x":  1.2,
+                                        "z":  0.4,
+                                        "s":  1,
+                                        "nry":  -0.45,
+                                        "action":  "wave",
+                                        "mood":  "shock",
+                                        "speak":  false,
+                                        "look":  {
+                                                     "outfit":  "armor",
+                                                     "headgear":  "crown",
+                                                     "beard":  "short",
+                                                     "holds":  "sword",
+                                                     "tags":  [
+                                                                  "knight",
+                                                                  "king",
+                                                                  "armor"
+                                                              ]
+                                                 }
+                                    },
+                                    {
+                                        "type":  "tree",
+                                        "x":  -3.1,
+                                        "z":  -2.8,
+                                        "s":  1.5,
+                                        "anim":  "grow"
+                                    },
+                                    {
+                                        "type":  "tree",
+                                        "x":  3.3,
+                                        "z":  -3.4,
+                                        "s":  1.25,
+                                        "anim":  "grow"
+                                    },
+                                    {
+                                        "type":  "house",
+                                        "x":  0.2,
+                                        "z":  -8.5,
+                                        "s":  2.0,
+                                        "color":  "#e8b04a",
+                                        "anim":  "grow"
+                                    },
+                                    {
+                                        "type":  "star",
+                                        "x":  -2.1,
+                                        "y":  3.5,
+                                        "z":  -1,
+                                        "s":  0.6,
+                                        "anim":  "bob"
+                                    }
+                                ]
+                  }
+              ]
+}

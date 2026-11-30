@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1940, height=1400" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1940px; height: 1400px; overflow: hidden; background: #14161f; font-family: "Segoe UI", Arial, sans-serif; color: #fff; }
+      #root { position: relative; width: 1940px; height: 1400px; overflow: hidden; }
+      #title { position: absolute; left: 20px; top: 14px; font-size: 40px; font-weight: 800; }
+      #sub { position: absolute; left: 20px; top: 62px; font-size: 22px; color: #9aa3bd; }
+      .tile { position: absolute; width: 300px; height: 640px; }
+      .tile img { width: 300px; height: 533px; border-radius: 10px; display: block; border: 3px solid #2a2f45; }
+      .tile .id { font-size: 26px; font-weight: 800; margin-top: 8px; color: #ffd23f; }
+      .tile .nm { font-size: 18px; color: #d6dbee; line-height: 1.2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1940" data-height="1400">
+      <div class="clip" id="hdr" data-start="0" data-duration="1" data-track-index="0">
+        <div id="title">Choose a theme</div>
+        <div id="sub">Same scene in every theme: environment, characters, props, headline and captions. Say the id to pick one.</div>
+      </div>
+      <div class="clip" id="tiles" data-start="0" data-duration="1" data-track-index="1">
+<!--TILES-->
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 1 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,870 @@
+{
+  "_doc": "Registry of CC0 character packs. `node tools/characters.mjs fetch [pack|all]` downloads each pack, converts FBX to GLB with Blender when needed, and writes library/characters/<pack>/*.glb. `scan` builds catalog.json. fetch types: zip (url + include regexes), urls, fbx (zip + include regexes, converted by Blender), fbx-anims (model + separate animation FBX + skin PNGs, e.g. Kenney Animated Characters). modelTags: [regex on file name, tags]. height: world height a standing model is scaled to. hideGear: hide weapon/shield meshes unless the character holds them (KayKit ships all gear in one file).",
+  "kenney-blocky": {
+    "name": "Blocky Characters",
+    "author": "Kenney",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/blocky-characters",
+    "look": "voxel",
+    "height": 3.05,
+    "fetch": {
+      "type": "zip",
+      "url": "https://opengameart.org/sites/default/files/kenney_blocky-characters_2.0.zip",
+      "include": [
+        "Models/GLB format/character-[a-h]\\.glb$"
+      ],
+      "textures": [
+        "Models/GLB format/Textures/texture-[a-h]\\.png$"
+      ],
+      "licence": [
+        "License\\.txt$"
+      ]
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "everyman",
+          "blocky",
+          "casual"
+        ]
+      ]
+    ]
+  },
+  "kenney-mini": {
+    "name": "Mini Characters",
+    "author": "Kenney",
+    "licence": "CC0-1.0",
+    "source": "https://kenney.nl/assets/mini-characters",
+    "look": "toy",
+    "height": 3,
+    "fetch": {
+      "type": "zip",
+      "url": "https://opengameart.org/sites/default/files/kenney_mini-characters_2.0.zip",
+      "include": [
+        "Models/GLB format/character-[\\w-]+\\.glb$"
+      ],
+      "textures": [
+        "Models/GLB format/Textures/[\\w-]+\\.png$"
+      ],
+      "licence": [
+        "License\\.txt$"
+      ]
+    },
+    "modelTags": [
+      [
+        "female",
+        [
+          "female",
+          "casual"
+        ]
+      ],
+      [
+        "(?<![a-z])male",
+        [
+          "male",
+          "casual"
+        ]
+      ],
+      [
+        "knight",
+        [
+          "knight",
+          "armor",
+          "king",
+          "warrior"
+        ]
+      ],
+      [
+        "raider",
+        [
+          "warrior",
+          "raider"
+        ]
+      ],
+      [
+        "soldier",
+        [
+          "soldier",
+          "warrior"
+        ]
+      ],
+      [
+        "robot",
+        [
+          "robot",
+          "nonhuman"
+        ]
+      ],
+      [
+        "alien",
+        [
+          "alien",
+          "nonhuman"
+        ]
+      ],
+      [
+        "zombie",
+        [
+          "zombie",
+          "nonhuman"
+        ]
+      ],
+      [
+        "worker",
+        [
+          "worker",
+          "male"
+        ]
+      ]
+    ]
+  },
+  "kenney-animated": {
+    "name": "Animated Characters 1-3",
+    "author": "Kenney",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/animated-characters",
+    "look": "lowpoly",
+    "height": 3.05,
+    "armDrop": 1.1,
+    "fetch": {
+      "type": "fbx-anims",
+      "zips": [
+        "https://opengameart.org/sites/default/files/kenney_animated-characters-1.zip",
+        "https://opengameart.org/sites/default/files/kenney_animated-characters-2.zip",
+        "https://opengameart.org/sites/default/files/kenney_animated-characters-3.zip"
+      ],
+      "model": "Model/characterMedium\\.fbx$",
+      "anims": "Animations/[\\w-]+\\.fbx$",
+      "skins": "Skins/[\\w-]+\\.png$",
+      "licence": [
+        "License\\.txt$"
+      ]
+    },
+    "modelTags": [
+      [
+        "zombie",
+        [
+          "zombie",
+          "nonhuman"
+        ]
+      ],
+      [
+        "survivor",
+        [
+          "survivor",
+          "casual"
+        ]
+      ],
+      [
+        "female",
+        [
+          "female"
+        ]
+      ],
+      [
+        "male",
+        [
+          "male"
+        ]
+      ],
+      [
+        "skater|cyborg|criminal|robot",
+        [
+          "hero",
+          "casual"
+        ]
+      ]
+    ]
+  },
+  "kaykit-adventurers": {
+    "name": "Adventurers",
+    "author": "Kay Lousberg (KayKit)",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+    "look": "lowpoly",
+    "height": 3.05,
+    "hideGear": true,
+    "fetch": {
+      "type": "zip",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/archive/refs/heads/main.zip",
+      "include": [
+        "Characters/gltf/[\\w]+\\.glb$"
+      ],
+      "licence": [
+        "LICENSE\\.txt$"
+      ]
+    },
+    "modelTags": [
+      [
+        "Knight",
+        [
+          "knight",
+          "armor",
+          "king",
+          "warrior",
+          "male"
+        ]
+      ],
+      [
+        "Mage",
+        [
+          "mage",
+          "wizard",
+          "robe",
+          "elder"
+        ]
+      ],
+      [
+        "Rogue_Hooded",
+        [
+          "rogue",
+          "hood",
+          "stranger"
+        ]
+      ],
+      [
+        "Rogue",
+        [
+          "rogue",
+          "ranger",
+          "archer",
+          "hero"
+        ]
+      ],
+      [
+        "Barbarian",
+        [
+          "warrior",
+          "barbarian",
+          "viking",
+          "male"
+        ]
+      ]
+    ]
+  },
+  "kaykit-skeletons": {
+    "name": "Skeletons",
+    "author": "Kay Lousberg (KayKit)",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+    "look": "lowpoly",
+    "height": 3.05,
+    "hideGear": true,
+    "fetch": {
+      "type": "zip",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/archive/refs/heads/main.zip",
+      "include": [
+        "Characters/gltf/[\\w]+\\.glb$"
+      ],
+      "licence": [
+        "LICENSE\\.txt$"
+      ]
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "skeleton",
+          "undead",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "vuena-blocky": {
+    "name": "Free Low-Poly Characters",
+    "author": "Vuena",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/Vuena/free-low-poly-characters-cc0",
+    "look": "lowpoly",
+    "height": 3.05,
+    "fetch": {
+      "type": "urls",
+      "base": "https://raw.githubusercontent.com/Vuena/free-low-poly-characters-cc0/main/",
+      "files": [
+        "GLB/blocky_01_hero.glb",
+        "GLB/blocky_03_knight.glb",
+        "GLB/blocky_05_wizard.glb",
+        "GLB/blocky_06_pirate.glb",
+        "GLB/blocky_07_astronaut.glb",
+        "GLB/blocky_08_robot.glb",
+        "GLB/blocky_09_zombie.glb",
+        "GLB/blocky_19_princess.glb"
+      ],
+      "licence": "LICENSE"
+    },
+    "modelTags": [
+      [
+        "hero",
+        [
+          "hero",
+          "casual",
+          "male"
+        ]
+      ],
+      [
+        "knight",
+        [
+          "knight",
+          "armor",
+          "king",
+          "warrior"
+        ]
+      ],
+      [
+        "wizard",
+        [
+          "wizard",
+          "mage",
+          "robe",
+          "elder"
+        ]
+      ],
+      [
+        "pirate",
+        [
+          "pirate",
+          "warrior"
+        ]
+      ],
+      [
+        "astronaut",
+        [
+          "astronaut",
+          "space"
+        ]
+      ],
+      [
+        "robot",
+        [
+          "robot",
+          "nonhuman"
+        ]
+      ],
+      [
+        "zombie",
+        [
+          "zombie",
+          "nonhuman"
+        ]
+      ],
+      [
+        "princess",
+        [
+          "princess",
+          "female",
+          "king"
+        ]
+      ]
+    ]
+  },
+  "vuena-animals": {
+    "name": "Free Low-Poly Animals",
+    "author": "Vuena",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/Vuena/free-low-poly-animals-cc0",
+    "look": "toy",
+    "height": 1.6,
+    "fetch": {
+      "type": "urls",
+      "base": "https://raw.githubusercontent.com/Vuena/free-low-poly-animals-cc0/main/",
+      "files": [
+        "GLB/animal_cat.glb",
+        "GLB/animal_fox.glb",
+        "GLB/animal_owl.glb"
+      ],
+      "licence": "LICENSE"
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "animal",
+          "pet",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "vuena-monsters": {
+    "name": "Free Halloween Monsters",
+    "author": "Vuena",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/Vuena/free-game-assets-mega-starter-cc0",
+    "look": "toy",
+    "height": 3,
+    "fetch": {
+      "type": "urls",
+      "base": "https://raw.githubusercontent.com/Vuena/free-game-assets-mega-starter-cc0/main/",
+      "files": [
+        "Monsters/GLB/Monsters/monster_01_pumpkinhead.glb",
+        "Monsters/GLB/Monsters/monster_03_ghost.glb",
+        "Monsters/GLB/Monsters/monster_10_skeleton.glb"
+      ],
+      "licence": "LICENSE"
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "monster",
+          "spooky",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "quaternius-ultimate": {
+    "name": "Ultimate Animated Character Pack",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/animated-characters-pack",
+    "look": "lowpoly",
+    "height": 3.05,
+    "fetch": {
+      "type": "fbx",
+      "zip": "https://opengameart.org/sites/default/files/ultimate_animated_character_pack_by_quaternius.zip",
+      "include": [
+        "FBX/(?!BaseCharacter|Chef_Hat|Cowboy_Hair|Ninja_Male_Hair|VikingHelmet)[\\w]+\\.fbx$"
+      ]
+    },
+    "modelTags": [
+      [
+        "_Female",
+        [
+          "female"
+        ]
+      ],
+      [
+        "_Male",
+        [
+          "male"
+        ]
+      ],
+      [
+        "Casual",
+        [
+          "casual",
+          "hero",
+          "everyman"
+        ]
+      ],
+      [
+        "Suit",
+        [
+          "suit",
+          "business",
+          "politician",
+          "formal"
+        ]
+      ],
+      [
+        "OldClassy",
+        [
+          "elder",
+          "classy",
+          "formal"
+        ]
+      ],
+      [
+        "Doctor",
+        [
+          "doctor",
+          "formal"
+        ]
+      ],
+      [
+        "Worker",
+        [
+          "worker",
+          "casual"
+        ]
+      ],
+      [
+        "Chef",
+        [
+          "chef"
+        ]
+      ],
+      [
+        "Cowboy",
+        [
+          "cowboy",
+          "hero"
+        ]
+      ],
+      [
+        "Soldier",
+        [
+          "soldier",
+          "warrior"
+        ]
+      ],
+      [
+        "Knight",
+        [
+          "knight",
+          "armor",
+          "king",
+          "warrior"
+        ]
+      ],
+      [
+        "Viking",
+        [
+          "viking",
+          "warrior",
+          "barbarian"
+        ]
+      ],
+      [
+        "Pirate",
+        [
+          "pirate",
+          "warrior"
+        ]
+      ],
+      [
+        "Ninja",
+        [
+          "ninja",
+          "rogue",
+          "stranger"
+        ]
+      ],
+      [
+        "Kimono",
+        [
+          "kimono",
+          "elder",
+          "formal"
+        ]
+      ],
+      [
+        "Witch",
+        [
+          "mage",
+          "witch",
+          "robe"
+        ]
+      ],
+      [
+        "Wizard",
+        [
+          "wizard",
+          "mage",
+          "robe",
+          "elder"
+        ]
+      ],
+      [
+        "Elf",
+        [
+          "elf",
+          "archer",
+          "ranger"
+        ]
+      ],
+      [
+        "Goblin",
+        [
+          "goblin",
+          "nonhuman"
+        ]
+      ],
+      [
+        "Zombie",
+        [
+          "zombie",
+          "nonhuman"
+        ]
+      ],
+      [
+        "Cow|Pug",
+        [
+          "animal",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "quaternius-rpg": {
+    "name": "RPG Characters",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/lowpoly-rpg-characters",
+    "look": "lowpoly",
+    "height": 3.05,
+    "fetch": {
+      "type": "fbx",
+      "zip": "https://opengameart.org/sites/default/files/rpg_characters_-_nov_2020.zip",
+      "include": [
+        "FBX/[\\w]+\\.fbx$"
+      ]
+    },
+    "modelTags": [
+      [
+        "Cleric",
+        [
+          "cleric",
+          "elder",
+          "robe",
+          "mage"
+        ]
+      ],
+      [
+        "Monk",
+        [
+          "monk",
+          "elder",
+          "robe"
+        ]
+      ],
+      [
+        "Ranger",
+        [
+          "ranger",
+          "archer",
+          "rogue"
+        ]
+      ],
+      [
+        "Rogue",
+        [
+          "rogue",
+          "stranger"
+        ]
+      ],
+      [
+        "Warrior",
+        [
+          "warrior",
+          "knight",
+          "armor"
+        ]
+      ],
+      [
+        "Wizard",
+        [
+          "wizard",
+          "mage",
+          "robe",
+          "elder"
+        ]
+      ]
+    ]
+  },
+  "quaternius-cute-monsters": {
+    "name": "Cute Animated Monsters",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/textured-cute-monster-pack",
+    "look": "toy",
+    "height": 2.4,
+    "fetch": {
+      "type": "fbx",
+      "zip": "https://opengameart.org/sites/default/files/cute_animated_monsters_-_aug_2020.zip",
+      "include": [
+        "FBX/[\\w]+\\.fbx$"
+      ]
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "monster",
+          "creature",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "quaternius-farm-animals": {
+    "name": "Farm Animals",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+    "look": "lowpoly",
+    "height": 1.8,
+    "fetch": {
+      "type": "fbx",
+      "zip": "https://opengameart.org/sites/default/files/Farm%20Animals%20by%20%40Quaternius.zip",
+      "include": [
+        "FBX/[\\w]+\\.fbx$"
+      ]
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "animal",
+          "farm",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "quaternius-robot": {
+    "name": "Animated Robot",
+    "author": "Quaternius",
+    "licence": "CC0-1.0",
+    "source": "https://opengameart.org/content/lowpoly-animated-robot",
+    "look": "lowpoly",
+    "height": 3,
+    "fetch": {
+      "type": "fbx",
+      "zip": "https://opengameart.org/sites/default/files/Animated%20Robot%20-%20Oct%202018.zip",
+      "include": [
+        "FBX/[\\w]+\\.fbx$"
+      ]
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "robot",
+          "nonhuman"
+        ]
+      ]
+    ]
+  },
+  "myth-cast": {
+    "name": "myth-cast",
+    "author": "me",
+    "licence": "CC0-1.0",
+    "source": "Derived in Blender from Quaternius Ultimate Animated Character Pack (CC0-1.0)",
+    "look": "custom",
+    "height": 3.05,
+    "fetch": {
+      "type": "local"
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "hero",
+          "myth"
+        ]
+      ]
+    ]
+  },
+  "indian-politics-cast": {
+    "name": "indian-politics-cast",
+    "author": "me",
+    "licence": "CC0-1.0",
+    "source": "",
+    "look": "custom",
+    "height": 3.05,
+    "armDrop": 1.1,
+    "fetch": {
+      "type": "local"
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "custom",
+          "politician",
+          "indian-politics"
+        ]
+      ]
+    ]
+  },
+  "indian-politics-props": {
+    "name": "indian-politics-props",
+    "author": "me",
+    "licence": "CC0-1.0",
+    "source": "",
+    "look": "custom",
+    "height": 1.6,
+    "fetch": {
+      "type": "local"
+    },
+    "modelTags": [
+      [
+        ".*",
+        [
+          "custom",
+          "prop",
+          "indian-politics"
+        ]
+      ]
+    ]
+  },
+  "stickman": {
+    "name": "Stickman Characters",
+    "author": "Shorts Studio",
+    "licence": "CC0-1.0",
+    "source": "Generated in Blender (tools/blender/make_stickman.py)",
+    "look": "stickman",
+    "height": 3.05,
+    "fetch": {
+      "type": "local"
+    },
+    "modelTags": [
+      [
+        "^Stickman$",
+        [
+          "hero",
+          "casual",
+          "everyman",
+          "male"
+        ]
+      ],
+      [
+        "Hero",
+        [
+          "hero",
+          "ninja",
+          "rogue",
+          "warrior"
+        ]
+      ],
+      [
+        "Female",
+        [
+          "female",
+          "casual",
+          "hero"
+        ]
+      ],
+      [
+        "King",
+        [
+          "king",
+          "crown",
+          "formal"
+        ]
+      ],
+      [
+        "Wizard",
+        [
+          "wizard",
+          "mage",
+          "robe",
+          "elder"
+        ]
+      ],
+      [
+        "Suit",
+        [
+          "suit",
+          "business",
+          "politician",
+          "formal",
+          "doctor"
+        ]
+      ],
+      [
+        "Knight",
+        [
+          "knight",
+          "warrior",
+          "armor",
+          "soldier"
+        ]
+      ]
+    ]
+  }
+}

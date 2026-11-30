@@ -1,0 +1,10 @@
+@font-face { font-family: 'Share Tech Mono'; src: url('assets/fonts/share-tech-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      :root { --font-display: "Share Tech Mono", "Courier New", monospace; }
+      html, body { background: #12408c; }
+      .txt { color: #fff; background: rgba(18,64,140,0.85); border: 4px solid #fff; border-radius: 0; transform: none; padding: 18px 40px; letter-spacing: 0.1em; -webkit-text-stroke: 0; font-size: 84px !important;
+        box-shadow: 0 0 0 10px #12408c, 0 0 0 14px rgba(255,255,255,0.7), 10px 10px 0 14px rgba(0,0,0,0.0); }
+      .txt.gold { background: rgba(18,64,140,0.9); color: #7ff0ff; border-color: #7ff0ff; }
+      .txt.red { background: rgba(18,64,140,0.9); color: #ffd0d0; border-color: #ff9a9a; }
+      .grp span { color: #fff; font-size: 66px; letter-spacing: 0.04em; -webkit-text-stroke: 0; paint-order: normal; text-transform: uppercase; text-shadow: 0 0 0 #fff, 3px 3px 0 #0b2a63, -3px -3px 0 #0b2a63, 3px -3px 0 #0b2a63, -3px 3px 0 #0b2a63; }
+      #bar { height: 14px; border-radius: 0; background: rgba(255,255,255,0.18); border: 3px solid #fff; }
+      #barfill { height: 14px; background: #7ff0ff; }

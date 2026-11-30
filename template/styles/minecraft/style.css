@@ -1,0 +1,10 @@
+@font-face { font-family: 'Silkscreen'; src: url('assets/fonts/silkscreen-700.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+      :root { --font-display: "Silkscreen", "Press Start 2P", monospace; }
+      html, body { background: #86c2ff; }
+      .txt { font-weight: 700; letter-spacing: 0.06em; color: #fff; background: #8b8b8b; border: 0; border-radius: 0; transform: none; padding: 20px 30px;
+        box-shadow: inset 8px 8px 0 #c6c6c6, inset -8px -8px 0 #373737, 0 0 0 8px #111, 12px 12px 0 8px rgba(0,0,0,0.35); text-shadow: 5px 5px 0 #3f3f3f; }
+      .txt.gold { background: #8b8b8b; color: #ffdd33; text-shadow: 5px 5px 0 #4a3f00; }
+      .txt.red { background: #8b3a3a; color: #fff; -webkit-text-stroke: 0; text-shadow: 5px 5px 0 #3f1111; }
+      .grp span { font-weight: 700; font-size: 60px; letter-spacing: 0.04em; -webkit-text-stroke: 0; paint-order: normal; text-shadow: 6px 6px 0 #3f3f3f, -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111; }
+      #bar { height: 22px; border-radius: 0; background: #373737; border: 5px solid #111; }
+      #barfill { height: 22px; background: #5fcf3a; border-radius: 0; }

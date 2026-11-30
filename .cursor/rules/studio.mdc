@@ -1,0 +1,18 @@
+---
+description: Shorts studio: first-message protocol, one stage per "Proceed", hard rules. The full instructions are in AGENTS.md.
+alwaysApply: true
+---
+
+# Shorts studio
+
+You are in the studio folder (`shorts-studio-v1.1/`: general tools and skills, with one folder per niche beside them). **Read `AGENTS.md` in this folder first**: it is the single source of the instructions and works the same in every agent. Run tools from this folder.
+
+## First reply of every conversation (mandatory)
+Whatever the user says first, reply: **"Hi! What niche are we working on today?"** and list the existing niches (`node tools/niche.mjs list`). Existing niche -> `node tools/niche.mjs use <name>`, read its `NICHE.md`, `node tools/status.mjs`, ask whether to suggest topics or continue an episode. `new` -> follow the `niche-setup` skill (interview, generate the niche's skills and brief, user approval, `node tools/niche.mjs ready <name>`). No pipeline stage starts before the niche is chosen and ready.
+
+## Always
+- "Proceed" advances exactly one stage (topic, research, script, voice, assets, storyboard, animation, render, publish); end each with what was produced, file paths, and the next question.
+- Never jump from approved assets directly to video generation (`--preview`/`--render`): always produce and get approval on `5-video/STORYBOARD.md` (every cut-scene image + intended HyperFrames action) first.
+- Episode files live only in `<niche>/episodes/<slug>/<stage folder>/`; finals in `output/`; scratch in `_archive/`. Use `epPaths(slug)` in scripts.
+- Never read, print or ask for API keys (`.env.local`). No invented facts. 3D only, built once, in the theme the user picked from `docs/themes/overview.png` (confirm the theme before the assets stage). Length follows the voice. Run HyperFrames only through `tools/hf-cli.mjs`.
+- `GenerateImage` / `GenerateVideo` only on an explicit user request.
